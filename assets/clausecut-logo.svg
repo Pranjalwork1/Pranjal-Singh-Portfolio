@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Outer dark background matching app context -->
+    <rect id="bgRect" width="256" height="256" fill="#161c20"/>
+    <!-- Metallic silver-white outer bezel gradient -->
+    <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9fb"/>
+      <stop offset="45%" stop-color="#e5e9ee"/>
+      <stop offset="78%" stop-color="#c4cbd3"/>
+      <stop offset="100%" stop-color="#aeb7c0"/>
+    </linearGradient>
+    <linearGradient id="bezelRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#cfd6de" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7c858f" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- Inner glossy obsidian screen -->
+    <linearGradient id="screenGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#2c353a"/>
+      <stop offset="45%" stop-color="#141a1d"/>
+      <stop offset="100%" stop-color="#0b0f11"/>
+    </linearGradient>
+    <!-- Diagonal glass reflection sheen -->
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#d6f2ec" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Subtle inner top highlight -->
+    <linearGradient id="topGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Translucent emerald glass V/ribbon badge -->
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5cf2b4" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#28b882" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#147a57" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#caffea" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4de8ad" stop-opacity="0.1"/>
+    </linearGradient>
+    <!-- Cyan glow filter for eyes & smile -->
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="b1"/>
+      <feGaussianBlur stdDeviation="2.2" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Subtle drop shadow for outer squircle -->
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <!-- Shadow for inner screen recess -->
+    <filter id="innerBevel" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <!-- Clip path for inner screen -->
+    <clipPath id="screenClip">
+      <rect x="47" y="47" width="162" height="162" rx="40" ry="40"/>
+    </clipPath>
+    <!-- Clip path for outer bezel so ribbon wraps nicely -->
+    <clipPath id="bezelClip">
+      <rect x="26" y="26" width="204" height="204" rx="56" ry="56"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="256" height="256" fill="#181f24"/>
+
+  <!-- Outer silver-white squircle bezel -->
+  <g filter="url(#dropShadow)">
+    <rect x="26" y="26" width="204" height="204" rx="56" ry="56" fill="url(#bezelGrad)"/>
+    <rect x="27" y="27" width="202" height="202" rx="55" ry="55" fill="none" stroke="url(#bezelRim)" stroke-width="2.5"/>
+  </g>
+
+  <!-- Recessed dark inner ring -->
+  <rect x="45" y="45" width="166" height="166" rx="42" ry="42" fill="#0d1114" stroke="#3c464e" stroke-width="2" filter="url(#innerBevel)"/>
+
+  <!-- Inner glossy dark screen -->
+  <g clip-path="url(#screenClip)">
+    <rect x="47" y="47" width="162" height="162" rx="40" ry="40" fill="url(#screenGrad)"/>
+    <!-- Diagonal glass reflection -->
+    <polygon points="47,47 166,47 92,209 47,209" fill="url(#sheenGrad)"/>
+    <!-- Soft top rim highlight -->
+    <rect x="52" y="49" width="152" height="58" rx="34" ry="34" fill="url(#topGloss)"/>
+    <!-- Glowing mint-cyan face -->
+    <g filter="url(#cyanGlow)">
+      <!-- Left pill eye -->
+      <rect x="85" y="103" width="17" height="33" rx="8.5" ry="8.5" fill="#7affea"/>
+      <!-- Right winking curved eye -->
+      <path d="M140 120 Q157 104 174 120" fill="none" stroke="#7affea" stroke-width="9" stroke-linecap="round"/>
+      <!-- Happy curved smile -->
+      <path d="M101 157 Q128 179 156 157" fill="none" stroke="#7affea" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- Crisp inner bright core on face for clarity -->
+    <rect x="88" y="106" width="11" height="27" rx="5.5" ry="5.5" fill="#c8fff5"/>
+    <path d="M142 119 Q157 106 172 119" fill="none" stroke="#c8fff5" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M103 158 Q128 176 154 158" fill="none" stroke="#c8fff5" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle inner screen border -->
+  <rect x="47" y="47" width="162" height="162" rx="40" ry="40" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Translucent emerald glass V/checkmark ribbon draped over top-right -->
+  <g>
+    <path d="M144 24 L178 76 L216 38" fill="none" stroke="#062117" stroke-opacity="0.45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,3)"/>
+    <path d="M144 24 L178 76 L216 38" fill="none" stroke="url(#ribbonGrad)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M144 24 L178 76 L216 38" fill="none" stroke="url(#ribbonHighlight)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+    <path d="M144 24 L178 76 L216 38" fill="none" stroke="#d8fff0" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1,-1)"/>
+  </g>
+</svg>
