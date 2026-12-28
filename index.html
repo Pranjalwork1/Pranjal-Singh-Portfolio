@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,11 +13,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#141414;--mut:#9a9a9f;--soft:#f4f4f3;--line:#ececea;--lav:#efe6fb;--lavf:#7a3fc4;--ms:#0078d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#fff;--fg:#141414;--mut:#8e8e93;--soft:#f4f4f3;--line:#ececea;--lav:#efe6fb;--lavf:#7a3fc4;--ms:#0078d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e10;--fg:#f2f2f2;--mut:#8b8b92;--soft:#1a1a1d;--line:#26262a;--lav:#2a1f3d;--lavf:#c9a6ff}}
 :root[data-theme="dark"]{--bg:#0e0e10;--fg:#f2f2f2;--mut:#8b8b92;--soft:#1a1a1d;--line:#26262a;--lav:#2a1f3d;--lavf:#c9a6ff}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent}
+/* Apple macOS-style minimal floating scrollbar */
+::-webkit-scrollbar{width:11px;height:11px;background:transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,.18);border-radius:999px;border:3px solid transparent;background-clip:content-box;min-height:44px;transition:background-color .2s ease}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(0,0,0,.38);border-width:2px}
+::-webkit-scrollbar-thumb:active{background-color:rgba(0,0,0,.52);border-width:2px}
 body{background:var(--bg);color:var(--fg);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.lock{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -42,19 +50,53 @@ box-shadow:inset 0 -8px 14px #0000003a,inset 0 5px 10px #fff,inset 3px 0 8px #ff
 #dock.on{opacity:1;transform:translate(-50%,0)}
 #dock span{font-size:13px;line-height:1.35}
 .av{object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 4px 14px #0003}
-/* intro */
-#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,transform .6s}
-#intro.out{opacity:0;transform:scale(1.05);pointer-events:none}
-#term{width:min(380px,90vw);min-height:300px;border-radius:30px 38px 32px 40px;padding:30px 30px 24px;color:#e8e8f0;font:12px/1.7 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;display:flex;flex-direction:column;
-background:radial-gradient(ellipse at 80% 18%,#fff,#ffd680 40%,transparent 70%),linear-gradient(160deg,#1b1b2b,#3a3a52 60%,#b9bfdc);box-shadow:0 30px 60px rgba(0,0,0,.25);animation:morph 8s ease-in-out infinite alternate}
-#term .run{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #fff3;padding-top:10px}
-#term .run button{background:linear-gradient(#f2f2f6,#b4b4c0);color:#111;border-radius:9px;padding:7px 16px;font:600 12px Inter}
-.cur{display:inline-block;width:7px;height:12px;background:#fff;vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
-#snd{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
-#snd button{padding:5px 12px;border-radius:99px}#snd button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-#skip{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut)}
-#bstage{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:300px}
-#cap{min-height:44px;font-size:13px}
+/* intro — liquid chrome morphing terminal -> Buddy */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#term{position:relative;width:min(436px,92vw);height:368px;border-radius:58px 46px 54px 48px/48px 58px 46px 56px;overflow:hidden;color:#f5f7ff;font:12px/1.64 ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;box-shadow:0 28px 68px rgba(0,0,0,.22),0 6px 18px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.55);transition:width .9s cubic-bezier(.22,1,.36,1),height .9s cubic-bezier(.22,1,.36,1),border-radius .9s cubic-bezier(.22,1,.36,1),box-shadow .9s ease,transform .6s cubic-bezier(.22,1,.36,1);animation:blobMorph 9s ease-in-out infinite alternate;will-change:width,height,border-radius,transform}
+#chromeCvs{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#term .scrim{position:absolute;inset:0;background:linear-gradient(165deg,rgba(14,16,24,.46) 0%,rgba(14,16,24,.18) 50%,rgba(10,12,18,.58) 100%);pointer-events:none;transition:opacity .55s ease}
+#term .tin{position:relative;z-index:2;flex:1;padding:24px 26px 20px;display:flex;flex-direction:column;transition:opacity .38s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+#term .dots{display:flex;gap:7px;align-items:center;margin-bottom:14px}
+#term .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.72);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+#term .dots i:nth-child(2){opacity:.55}#term .dots i:nth-child(3){opacity:.38}
+#term .hdr{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#term .hdr .dim{opacity:.78;font-size:11.5px;display:block}
+#term .cmd{display:block;margin-top:5px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+#bootlog{margin-top:12px;font-size:11px;line-height:1.58;color:rgba(244,246,255,.94);text-shadow:0 1px 8px rgba(0,0,0,.78);overflow:hidden;flex:1;display:flex;flex-direction:column;gap:2px}
+#bootlog .ln{opacity:0;transform:translateY(4px);animation:lnIn .28s ease forwards}
+#bootlog .ok{color:#86ffc0;font-weight:600}
+#bootlog .mu{color:rgba(230,235,248,.68)}
+#bootlog .hi{color:#fff;font-weight:600}
+@keyframes lnIn{to{opacity:1;transform:none}}
+#term .run{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:0.5px solid rgba(255,255,255,.35);border-radius:16px;padding:9px 10px 9px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.18);transition:opacity .3s ease,transform .35s ease}
+#term .run span{font:400 11.5px Inter,system-ui,sans-serif;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.4)}
+#term .run button{background:linear-gradient(180deg,#ffffff 0%,#d7dbe4 100%);color:#111;border-radius:10px;padding:7px 16px;font:600 12px Inter,system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,0,0,.28);transition:transform .14s ease,filter .15s ease}
+#term .run button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+#term .run button:active{transform:scale(.94)}
+#term.running{border-radius:42px;animation-duration:12s}
+#term.running .scrim{background:linear-gradient(170deg,rgba(14,16,24,.62) 0%,rgba(14,16,24,.48) 55%,rgba(10,12,18,.68) 100%)}
+#term.running .run{opacity:0;transform:translateY(8px);pointer-events:none;height:0;padding:0;margin:0;border:0;overflow:hidden}
+#term.orb{width:148px;height:148px;border-radius:50%;animation:orbFloat 3.6s ease-in-out infinite alternate;box-shadow:0 24px 52px rgba(0,0,0,.26),0 6px 16px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+#term.orb .tin,#term.orb .scrim{opacity:0;pointer-events:none}
+/* Buddy face emerging directly on the liquid chrome orb */
+#iface{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transform:scale(.45);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.3,1.45,.5,1);--ex:0;--ey:0}
+#term.buddy #iface{opacity:1;transform:scale(1)}
+#iface i{position:absolute;top:37%;width:17%;height:24%;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#2a2a36,#050508 72%);box-shadow:inset 0 -2px 5px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.28);animation:blink 4.2s infinite;transform-origin:center}
+#iface i:nth-child(1){left:26%}#iface i:nth-child(2){right:26%}
+#iface i::after{content:"";position:absolute;top:15%;left:20%;width:36%;height:36%;border-radius:50%;background:#fff;transform:translate(calc(var(--ex)*1px),calc(var(--ey)*1px))}
+#iface b{position:absolute;left:41%;right:41%;top:66%;height:10%;border-bottom:3.5px solid #0c0d12;border-radius:0 0 50% 50%;transition:all .18s ease}
+#term.talk #iface b{animation:yap .32s infinite alternate;border:0;background:#0c0d12;border-radius:40% 40% 60% 60%}
+#cap{min-height:28px;font-size:13.5px;font-weight:400;letter-spacing:-.01em;color:var(--mut);text-align:center;max-width:340px;padding:0 16px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+#cap.on{opacity:1;transform:none}
+@keyframes blobMorph{0%{border-radius:58px 46px 54px 48px/48px 58px 46px 56px}50%{border-radius:46px 60px 44px 56px/56px 46px 58px 44px}100%{border-radius:52px 44px 60px 46px/44px 54px 48px 58px}}
+@keyframes orbFloat{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.cur{display:inline-block;width:7px;height:13px;background:#fff;vertical-align:-2px;margin-left:2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+#snd{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:3px;align-items:center;padding:4px 5px 4px 12px;border-radius:999px;font-size:11.5px;color:var(--mut);background:color-mix(in srgb,var(--soft) 85%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:0.5px solid color-mix(in srgb,var(--fg) 9%,transparent);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+#snd span{margin-right:4px;display:inline-flex;align-items:center;gap:5px}
+#snd button{padding:4px 11px;border-radius:999px;font-weight:500;letter-spacing:.02em;font-size:10.5px;transition:background .18s ease,color .18s ease}
+#snd button[aria-pressed=true]{background:var(--fg);color:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#skip{position:fixed;right:24px;bottom:calc(33px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut);transition:color .18s ease}#skip:hover{color:var(--fg)}
 /* top pill — Apple Liquid Glass style (morphs to vertical left rail on scroll) */
 nav.pill{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:214px;height:60px;z-index:30;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(28px) saturate(195%);backdrop-filter:blur(28px) saturate(195%);border:0.5px solid rgba(0,0,0,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -0.5px 0 rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.11),0 2px 8px rgba(0,0,0,.05);transition:top .62s cubic-bezier(.22,1,.36,1),left .62s cubic-bezier(.22,1,.36,1),width .62s cubic-bezier(.22,1,.36,1),height .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pill{background:rgba(36,36,42,.68);border:0.5px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -0.5px 0 rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.48),0 2px 8px rgba(0,0,0,.3)}}
@@ -110,7 +152,13 @@ section{padding:90px 0 0}
 .av{width:48px;height:48px;border-radius:50%;flex:none}
 .hero .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .hero .bottom p{max-width:320px}
-.stats{min-width:210px}.stats div{display:flex;justify-content:space-between;gap:30px;font-size:12px;padding:2px 0}.stats span:first-child{color:var(--mut)}
+.stats{min-width:248px;padding:6px 16px;border-radius:20px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);border:0.5px solid rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 10px 28px rgba(0,0,0,.07),0 2px 6px rgba(0,0,0,.04)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stats{background:rgba(28,28,32,.66);border:0.5px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.24)}}
+:root[data-theme="dark"] .stats{background:rgba(28,28,32,.66);border:0.5px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.24)}
+.stats div{display:flex;justify-content:space-between;align-items:center;gap:28px;font-size:12.5px;padding:9px 2px;border-bottom:0.5px solid color-mix(in srgb,var(--fg) 8%,transparent);transition:opacity .15s ease}
+.stats div:last-child{border-bottom:0}
+.stats span:first-child{color:var(--mut);font-weight:400}
+.stats span:last-child{font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg);background:color-mix(in srgb,var(--fg) 8%,transparent);padding:2px 9px;border-radius:999px;font-size:11.5px;letter-spacing:.01em}
 .btn{display:inline-block;padding:9px 20px;border-radius:10px;background:linear-gradient(#f4f4f7,#b9b9c4);color:#111;font-weight:600;font-size:13px;box-shadow:inset 0 1px #fff,0 2px 8px rgba(0,0,0,.18)}
 .btn.ms{background:var(--ms);color:#fff;box-shadow:0 8px 24px rgba(0,120,212,.35)}
 .acts{display:flex;gap:18px;align-items:center;margin-top:16px}
@@ -125,7 +173,7 @@ section{padding:90px 0 0}
 .app{scroll-snap-align:center;flex:none;width:152px;will-change:transform,filter;transition:filter .2s}
 .ic{width:152px;height:152px;border-radius:42px;position:relative;overflow:hidden;box-shadow:0 14px 34px #0000002b,inset 0 1px 0 #ffffff55;display:grid;place-items:center;font:600 22px Inter}
 .chr{position:absolute;background:linear-gradient(135deg,#fff,#9ea4b8 40%,#e9ecf5 60%,#5d6278);box-shadow:inset 0 0 0 2px #ffffff55}
-.ap-meta{text-align:center;margin-top:18px;min-height:92px}.tag{display:inline-block;font-size:11px;background:var(--soft);border-radius:6px;padding:2px 8px}.tag.live{background:var(--ms);color:#fff}.tag.asi{background:var(--lav);color:var(--lavf);font-weight:500}.ap-link{display:inline-block;margin-top:8px;font-size:12px;font-weight:500;color:var(--lavf)}.ap-link:hover{text-decoration:underline}
+.ap-meta{text-align:center;margin-top:18px;min-height:106px}.tag{display:inline-block;font-size:11px;background:var(--soft);border-radius:6px;padding:2px 8px}.tag.live{background:var(--ms);color:#fff}.tag.asi{background:var(--lav);color:var(--lavf);font-weight:500}.ap-link{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:7px 15px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--fg);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:0.5px solid rgba(0,0,0,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(0,0,0,.07);transition:transform .16s cubic-bezier(.3,1.3,.5,1),box-shadow .18s ease,background .18s ease}.ap-link:hover{background:#fff;transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(0,0,0,.11)}.ap-link:active{transform:scale(.96)}.ap-link img{width:15px;height:15px;border-radius:4px;object-fit:cover;flex:none}
 .ctrl{display:flex;gap:14px;justify-content:center;margin-top:10px}.ctrl button{width:58px;height:58px;border-radius:50%;background:var(--soft);font-size:18px;display:grid;place-items:center;transition:transform .2s}.ctrl button:hover{transform:scale(1.07)}
 .ctrl #ct{background:var(--bg);box-shadow:0 0 0 1.5px var(--line)}.ctrl #ct i{width:12px;height:12px;border-radius:50%;background:var(--fg)}
 /* dial showcase */
@@ -154,6 +202,7 @@ section{padding:90px 0 0}
 .rec.off{max-width:96px}.rec.off .blk>*:not(#rx){display:none}.rec.off .blk{justify-content:center}
 /* spotlight */
 .spot{margin-top:100px;border-radius:30px;background:#0b0b0d;color:#fff;padding:clamp(26px,5vw,56px);overflow:hidden;position:relative;background-image:radial-gradient(ellipse 60% 70% at 85% 0,#0078d44d,transparent 70%)}
+@media(min-width:1100px){.spot{margin-right:calc(-1 * min(120px,max(0px,(100vw - 1040px)/2 - 28px)))}}
 .spot .live{display:inline-flex;gap:8px;align-items:center;background:#ffffff18;border-radius:99px;padding:5px 12px;font-size:12px}.spot .live i{width:7px;height:7px;border-radius:50%;background:#7dff9b;animation:b 1.4s infinite}
 .spot h2{font-size:clamp(32px,6.4vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:20px 0 14px;max-width:680px}
 .spot p{max-width:480px;color:#b4b4bc;font-size:15px}
@@ -166,7 +215,12 @@ section{padding:90px 0 0}
 /* text blocks */
 .big{font-size:clamp(20px,3vw,28px);line-height:1.25;letter-spacing:-.02em;max-width:560px;margin:0 auto;text-align:center}
 .chip{display:block;width:max-content;max-width:100%;margin:18px auto;background:var(--lav);color:var(--lavf);padding:10px 22px;border-radius:99px;text-align:center;font-size:12px}
-.list{max-width:640px;margin:26px auto 0}.list article{padding:18px 0;border-top:1px solid var(--line)}.list h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.list article .acts{margin-top:12px}
+.list{max-width:640px;margin:26px auto 0}.list article{padding:18px 0;border-top:1px solid var(--line)}.list h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.list article .acts{margin-top:14px}
+.cc-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cc-stat{display:inline-flex;flex-direction:column;gap:2px;min-width:112px;padding:10px 15px;border-radius:16px;background:color-mix(in srgb,var(--soft) 88%,#fff);border:0.5px solid rgba(0,0,0,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.04)}
+.cc-stat b{font-size:18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg);display:inline-flex;align-items:center;gap:5px;line-height:1.15}
+.cc-stat span{font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.01em}
+.cc-stat .updot{width:7px;height:7px;border-radius:50%;background:#18b96a;box-shadow:0 0 0 3px rgba(24,185,106,.18)}
 .logos{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:20px;font-weight:500;font-size:15px}
 footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-between;margin-top:70px;font-size:12px;color:var(--mut);gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -177,12 +231,22 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
 
 <div id="intro">
   <div id="term" role="group" aria-label="Terminal intro">
-    <div style="color:#fff9;letter-spacing:3px;font-size:10px">● ● ●</div>
-    <div style="margin-top:12px;text-shadow:0 1px 6px #0008"><span style="opacity:.8">Pranjal Singh ~ zsh</span><br><span style="opacity:.8">To start, run:</span><br><b style="display:block;margin-top:4px;font-size:13px">npx start @pranjalsingh<span class="cur"></span></b></div>
-    <div class="run"><span style="color:#fffa">press return ↵</span><button id="run">Run ↵</button></div>
+    <canvas id="chromeCvs" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="tin">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hdr">
+        <span class="dim">Pranjal Singh ~ zsh</span>
+        <span class="dim">To start, run:</span>
+        <b class="cmd"><span id="cmdtxt"></span><span class="cur"></span></b>
+      </div>
+      <div id="bootlog" aria-live="polite"></div>
+      <div class="run"><span>Press return ↵ to run</span><button id="run">Run ↵</button></div>
+    </div>
+    <div id="iface" aria-hidden="true"><i></i><i></i><b></b></div>
   </div>
-  <div id="bstage"><div class="bud talk" id="ib" style="--s:110px"></div><div id="cap" aria-live="polite"></div></div>
-  <div id="snd"><span>Sound</span><button id="on" aria-pressed="true">On</button><button id="off" aria-pressed="false">Off</button></div>
+  <div id="cap" aria-live="polite"></div>
+  <div id="snd"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Sound</span><button id="on" aria-pressed="true">ON</button><button id="off" aria-pressed="false">OFF</button></div>
   <button id="skip">Skip intro</button>
 </div>
 
@@ -204,14 +268,14 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14"/><path d="M5 16h14"/></svg>
   </button>
 </nav>
-<a id="msn" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img src="assets/dynamic-notch-logo.jpg" alt="" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none"><i></i><span>Dynamic Notch is live</span> ⊞ Get it</a>
+<a id="msn" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img src="assets/dynamic-notch-logo.jpg" alt="" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none"><i></i><span>Dynamic Notch is live</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><rect x="3" y="7" width="18" height="14.5" rx="3" fill="#fff"/><rect x="7.5" y="10.2" width="4" height="4" rx=".4" fill="#F25022"/><rect x="12.5" y="10.2" width="4" height="4" rx=".4" fill="#7FBA00"/><rect x="7.5" y="15.2" width="4" height="4" rx=".4" fill="#00A4EF"/><rect x="12.5" y="15.2" width="4" height="4" rx=".4" fill="#FFB900"/></svg>Get it</a>
 <div id="panel" role="menu">
   <h4>Go to</h4>
   <a href="#work">Products</a><a href="#notchsec">Microsoft Store</a><a href="#show">Showcase</a><a href="#hack">Hackathons</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   <h4>Buddy’s voice</h4>
   <div id="voices"></div>
   <h4>Links</h4>
-  <a href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">ClauseCut (ASI:One) ↗</a><a href="https://zipstream.online" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">ZipStream ↗</a><a href="https://beam-together.vercel.app/" target="_blank" rel="noopener">Beam Together ↗</a>
+  <a href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">ClauseCut (ASI:One) ↗</a><a href="https://zipstream.online" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">ZipStream ↗</a><a href="https://beam-together.vercel.app/" target="_blank" rel="noopener">Beam Together ↗</a><a href="https://squiggle-two.vercel.app/" target="_blank" rel="noopener">Squiggle ↗</a>
 </div>
 
 <main>
@@ -226,7 +290,7 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
       <p class="m" style="margin-top:10px">B.Tech CSE (AI) at Galgotias. Founder of ZipStream, Beam Together and Squiggle. Fetch-A-Thon 3.0, Round 2.</p>
       <div class="acts"><a class="btn ms" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">Get Dynamic Notch</a><a class="m" href="#work">See the work →</a></div>
     </div>
-    <div class="stats"><div><span>On Microsoft Store</span><span>01</span></div><div><span>Live AI agents</span><span>01</span></div><div><span>Web products</span><span>03</span></div><div><span>Hackathon builds</span><span>02</span></div><div><span>Certifications</span><span>04</span></div></div>
+    <div class="stats" data-certs="4"><div><span>On Microsoft Store</span><span id="st-store">00</span></div><div><span>Live AI agents</span><span id="st-ai">00</span></div><div><span>Web products</span><span id="st-web">00</span></div><div><span>Hackathon builds</span><span id="st-hack">00</span></div><div><span>Certifications</span><span id="st-cert">00</span></div></div>
   </div>
 </section>
 
@@ -237,13 +301,13 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
     <div class="lbl"><span class="num">01</span><span>Launched &amp; building</span></div>
   </div>
   <div class="car" id="car" aria-label="Apps">
-    <div class="app" data-n="Dynamic Notch" data-talk="This one is live on the Microsoft Store, with real users on Windows 10 and 11." data-d="A dynamic island for Windows 10 and 11. Media controls, timers, quick drop shelf, system levels." data-live="1"><div class="ic" style="background:#0f172a"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
-    <div class="app" data-n="ClauseCut" data-talk="ClauseCut is a 3-agent AI bill negotiator live on ASI:One. Paste a recurring invoice and it finds hidden fees and writes your negotiation email." data-d="3-Agent AI Bill Negotiator built on Fetch.ai uAgents &amp; ASI:One. Audits invoices, benchmarks fees, and writes negotiation emails &amp; phone scripts." data-asi="1" data-url="https://asi1.ai/ai/clausecut-negotiator"><div class="ic" style="background:#181f24"><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
-    <div class="app" data-n="ZipStream" data-talk="ZipStream, for fast file sharing on the web." data-d="Fast file sharing on the web."><div class="ic" style="background:#0e1013"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:100%;height:100%;object-fit:cover;transform:scale(1.22);display:block"></div></div>
-    <div class="app" data-n="Beam Together" data-talk="Beam Together uses WebRTC, so friends can share in real time." data-d="Real-time sharing with WebRTC. Watch and listen together."><div class="ic" style="background:#0b0b0c"><span style="width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 55%,#6fd05a 0 22%,#f4d03a 40%,#ff8a1f 62%,#e03a14 84%);box-shadow:0 0 26px #ff8a1f88"></span></div></div>
-    <div class="app" data-n="Squiggle" data-talk="Squiggle. Draw, doodle, play." data-d="Draw, doodle and play together."><div class="ic" style="background:#ffe45c;color:#1b1b1b;font-size:64px">~</div></div>
-    <div class="app" data-n="RailMitra" data-talk="RailMitra. Agents rescue your trip when a train fails. Round 2 at Fetch-A-Thon." data-d="Multi-agent travel recovery. Cab and hotel options when trains fail. Fetch-A-Thon 3.0 Round 2."><div class="ic" style="background:linear-gradient(150deg,#e9f0fb,#b8c8e6);color:#1f3a63;font-size:54px">⇄</div></div>
-    <div class="app" data-n="CivicSignal" data-talk="CivicSignal turns messy complaints into cases a human can sign off." data-d="Clusters local complaints into evidence-backed cases with human sign-off."><div class="ic" style="background:linear-gradient(150deg,#e3f6ea,#9ed6b2);color:#1d5b36;font-size:54px">◎</div></div>
+    <div class="app" data-cat="store" data-n="Dynamic Notch" data-talk="This one is live on the Microsoft Store, with real users on Windows 10 and 11." data-d="A dynamic island for Windows 10 and 11. Media controls, timers, quick drop shelf, system levels." data-live="1"><div class="ic" style="background:#0f172a"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
+    <div class="app" data-cat="agent" data-n="ClauseCut" data-talk="ClauseCut is a 3-agent AI bill negotiator live on ASI:One, with 105K interactions, a 4.2 rating, and 100% uptime." data-d="3-Agent AI Bill Negotiator on Fetch.ai uAgents &amp; ASI:One. 105K interactions · 4.2★ rating · 100% uptime." data-asi="1" data-url="https://asi1.ai/ai/clausecut-negotiator" data-cta="Try ClauseCut on ASI:One ↗" data-icon="assets/clausecut-logo.svg"><div class="ic" style="background:#181f24"><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
+    <div class="app" data-cat="web" data-n="ZipStream" data-talk="ZipStream, for fast file sharing on the web." data-d="Fast file sharing on the web." data-url="https://zipstream.online" data-cta="Try ZipStream ↗" data-icon="assets/zipstream-logo.png"><div class="ic" style="background:#0e1013"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:100%;height:100%;object-fit:cover;transform:scale(1.22);display:block"></div></div>
+    <div class="app" data-cat="web" data-n="Beam Together" data-talk="Beam Together uses WebRTC, so friends can share in real time." data-d="Real-time sharing with WebRTC. Watch and listen together." data-url="https://beam-together.vercel.app/" data-cta="Try Beam Together ↗"><div class="ic" style="background:#0b0b0c"><span style="width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 55%,#6fd05a 0 22%,#f4d03a 40%,#ff8a1f 62%,#e03a14 84%);box-shadow:0 0 26px #ff8a1f88"></span></div></div>
+    <div class="app" data-cat="web" data-n="Squiggle" data-talk="Squiggle. Draw, doodle, play." data-d="Draw, doodle and play together." data-url="https://squiggle-two.vercel.app/" data-cta="Try Squiggle ↗"><div class="ic" style="background:#ffe45c;color:#1b1b1b;font-size:64px">~</div></div>
+    <div class="app" data-cat="agent hack" data-n="RailMitra" data-talk="RailMitra. Agents rescue your trip when a train fails. Round 2 at Fetch-A-Thon." data-d="Multi-agent travel recovery. Cab and hotel options when trains fail. Fetch-A-Thon 3.0 Round 2."><div class="ic" style="background:linear-gradient(150deg,#e9f0fb,#b8c8e6);color:#1f3a63;font-size:54px">⇄</div></div>
+    <div class="app" data-cat="agent hack" data-n="CivicSignal" data-talk="CivicSignal turns messy complaints into cases a human can sign off." data-d="Clusters local complaints into evidence-backed cases with human sign-off."><div class="ic" style="background:linear-gradient(150deg,#e3f6ea,#9ed6b2);color:#1d5b36;font-size:54px">◎</div></div>
   </div>
   <div class="ap-meta" aria-live="polite"><span class="tag" id="tg">Launched &amp; building</span><div id="an" style="font-weight:600;margin-top:10px"></div><div class="m" id="ad" style="max-width:400px;margin:2px auto 0"></div><a class="ap-link" id="al" href="#" target="_blank" rel="noopener" style="display:none"></a></div>
   <div class="ctrl"><button id="pv" aria-label="Previous">←</button><button id="ct" aria-label="Scroll to current app details"><i></i></button><button id="nx" aria-label="Next">→</button></div>
@@ -264,7 +328,7 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
   <div class="lst"><div class="lt"><span class="lic" style="overflow:hidden;padding:0"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></span><div><b>Dynamic Notch</b><div class="m2">by WINOTCH · Productivity · Microsoft Store listing</div></div></div><p>A sleek dynamic island notch for Windows 10 and 11 with media playback controls, timers, a quick drop shelf and system levels.</p><div class="facts"><span>Windows 11 / 10</span><span>IARC 3+</span><span>Live and available</span></div></div>
   <div class="rec" id="rec"><div class="dots"></div><div class="blk"><i class="rd"></i><span id="rt">0:00</span><div class="wv" id="wv"></div><button id="rx" aria-label="Close or reopen the bar">✕</button></div></div>
   <div class="hint" style="text-align:left">Design study in the same style. Tap ✕ to collapse it.</div>
-  <div style="margin-top:22px"><a class="btn ms" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">Get it on Microsoft Store ↗</a></div>
+  <div style="margin-top:22px"><a class="btn ms" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><rect x="3" y="7" width="18" height="14.5" rx="3" fill="#fff"/><rect x="7.5" y="10.2" width="4" height="4" rx=".4" fill="#F25022"/><rect x="12.5" y="10.2" width="4" height="4" rx=".4" fill="#7FBA00"/><rect x="7.5" y="15.2" width="4" height="4" rx=".4" fill="#00A4EF"/><rect x="12.5" y="15.2" width="4" height="4" rx=".4" fill="#FFB900"/></svg>Get it on Microsoft Store ↗</a></div>
 </section>
 
 <section id="show" aria-label="Product showcase">
@@ -284,7 +348,7 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
 <section id="hack" data-say="Beyond apps, he builds agent systems. ClauseCut is a live 3-agent bill negotiator on ASI One, RailMitra reached Round 2 of Fetch-A-Thon 3.0, and he led CivicSignal.">
   <p class="big">AI agents and hackathon builds.</p>
   <div class="list">
-    <article id="clausecut"><h3><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none">ClauseCut — 3-Agent AI Bill Negotiator <span class="tag asi">Live on ASI:One</span></h3><p class="m" style="margin-top:6px">An autonomous multi-agent financial negotiator built on Fetch.ai uAgents and ASI:One. Paste any recurring SaaS, cloud, internet, or telecom invoice to audit your bill, find hidden fees, benchmark charges against fair-market pricing, and generate a ready-to-send bill negotiation email and 30-second phone script to cut recurring fees and lower monthly bills.</p><div class="acts"><a class="btn" href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener">Try ClauseCut on ASI:One ↗</a></div></article>
+    <article id="clausecut"><h3><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none">ClauseCut — 3-Agent AI Bill Negotiator <span class="tag asi">Live on ASI:One</span></h3><p class="m" style="margin-top:6px">An autonomous multi-agent financial negotiator built on Fetch.ai uAgents and ASI:One. Paste any recurring SaaS, cloud, internet, or telecom invoice to audit your bill, find hidden fees, benchmark charges against fair-market pricing, and generate a ready-to-send bill negotiation email and 30-second phone script to cut recurring fees and lower monthly bills.</p><div class="cc-stats" aria-label="ClauseCut live metrics"><div class="cc-stat"><b>105K</b><span>Interactions</span></div><div class="cc-stat"><b>4.2<span style="font-size:13px;color:#f5a623">★</span></b><span>Rating</span></div><div class="cc-stat"><b><i class="updot" aria-hidden="true"></i>100%</b><span>Uptime</span></div></div><div class="acts"><a class="btn" href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener">Try ClauseCut on ASI:One ↗</a></div></article>
     <article><h3>RailMitra</h3><p class="m">Selected for Round 2 of Fetch-A-Thon 3.0. Agents coordinate cab and hotel options when a train is disrupted.</p></article>
     <article><h3>CivicSignal</h3><p class="m">Team lead, Team RESOLVE-X. Groups municipal complaints into evidence-backed cases, with a human signing off.</p></article>
   </div>
@@ -308,21 +372,209 @@ let sound=true,voice=null,preset=0;
 const P=[{n:"British deadpan",l:"en-GB",r:.98,p:.9},{n:"Natural guide",l:"en-US",r:1,p:1},{n:"High energy",l:"en-US",r:1.15,p:1.2},{n:"Deep radio",l:"en-GB",r:.9,p:.6}];
 function pick(){const vs=speechSynthesis.getVoices();const p=P[preset];voice=vs.find(v=>v.lang===p.l&&/male|daniel|google uk english male|george/i.test(v.name))||vs.find(v=>v.lang===p.l)||vs.find(v=>v.lang.startsWith("en"))||null}
 try{speechSynthesis.onvoiceschanged=pick;pick()}catch(e){}
-function say(t,done,tgt){const b=$(tgt||"#ib");if(!sound||!window.speechSynthesis){setTimeout(done||(()=>{}),2200);return}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=P[preset].r;u.pitch=P[preset].p;u.onend=()=>done&&done();u.onerror=()=>done&&done();speechSynthesis.speak(u)}catch(e){setTimeout(done||(()=>{}),2200)}}
+const ttsCache=new Map();let curAudio=null,ttsAbort=null;
+function stopSpeech(){
+  if(ttsAbort){ttsAbort.abort();ttsAbort=null}
+  if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
+  try{speechSynthesis.cancel()}catch(e){}
+}
+function browserSay(t,done){
+  if(!sound||!window.speechSynthesis){setTimeout(done||(()=>{}),2200);return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=P[preset].r;u.pitch=P[preset].p;u.onend=()=>done&&done();u.onerror=()=>done&&done();speechSynthesis.speak(u)}catch(e){setTimeout(done||(()=>{}),2200)}
+}
+function say(t,done,tgt){
+  if(!sound){setTimeout(done||(()=>{}),2200);return}
+  stopSpeech();
+  const key=preset+"::"+t;
+  const playUrl=(url)=>{
+    const a=new Audio(url);curAudio=a;
+    a.onended=()=>{if(curAudio===a)curAudio=null;done&&done()};
+    a.onerror=()=>{if(curAudio===a)curAudio=null;browserSay(t,done)};
+    a.play().catch(()=>browserSay(t,done));
+  };
+  if(ttsCache.has(key)){playUrl(ttsCache.get(key));return}
+  const ctrl=new AbortController();ttsAbort=ctrl;
+  fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,preset}),signal:ctrl.signal})
+    .then(r=>{if(!r.ok)throw new Error("tts "+r.status);return r.blob()})
+    .then(b=>{
+      if(ctrl.signal.aborted)return;
+      const url=URL.createObjectURL(b);ttsCache.set(key,url);
+      if(ttsAbort===ctrl)ttsAbort=null;
+      playUrl(url);
+    })
+    .catch(err=>{if(err&&err.name==="AbortError")return;if(ttsAbort===ctrl)ttsAbort=null;browserSay(t,done)});
+}
 function vlist(){$("#voices").innerHTML=P.map((p,i)=>`<button class="v" aria-pressed="${i==preset}" data-i="${i}">${p.n}</button>`).join("");
  $$("#voices .v").forEach(b=>b.onclick=()=>{preset=+b.dataset.i;pick();vlist();say("Hi, I’m Buddy. This is my voice now.")})}
 vlist();
 $("#on").onclick=()=>{sound=true;$("#on").setAttribute("aria-pressed",true);$("#off").setAttribute("aria-pressed",false);$("#mute").classList.remove("muted");$("#mute").setAttribute("aria-pressed",true)};
 $("#off").onclick=()=>{sound=false;$("#off").setAttribute("aria-pressed",true);$("#on").setAttribute("aria-pressed",false);$("#mute").classList.add("muted");$("#mute").setAttribute("aria-pressed",false)};
-$("#mute").onclick=()=>{sound=!sound;$("#mute").classList.toggle("muted",!sound);$("#mute").setAttribute("aria-pressed",sound);if(!sound)try{speechSynthesis.cancel()}catch(e){}};
-var end=function(){try{speechSynthesis.cancel()}catch(e){}$("#intro").classList.add("out");document.body.classList.remove("lock");setTimeout(()=>$("#intro").remove(),700);setTimeout(arm,900)}
+$("#mute").onclick=()=>{sound=!sound;$("#mute").classList.toggle("muted",!sound);$("#mute").setAttribute("aria-pressed",sound);if(!sound)stopSpeech()};
+/* ===== Liquid Chrome Prismatic Shader Canvas for Intro ===== */
+let chromeRAF=0,chromeSpeed=1,chromeT=0;
+(function initChrome(){
+  const cvs=$("#chromeCvs");if(!cvs)return;
+  const ctx=cvs.getContext("2d");const W=140,H=110;cvs.width=W;cvs.height=H;
+  const img=ctx.createImageData(W,H),d=img.data;
+  const clamp=v=>v<0?0:v>255?255:v;
+  function frame(){
+    if(!document.getElementById("intro"))return;
+    chromeT+=0.014*chromeSpeed;const t=chromeT;
+    let p=0;
+    for(let y=0;y<H;y++){
+      const ny=y/H*2-1;
+      for(let x=0;x<W;x++){
+        const nx=x/W*2-1;
+        // Flowing liquid mercury interference field
+        const w1=Math.sin(nx*2.2+ny*1.6+t*0.9);
+        const w2=Math.cos(nx*1.8-ny*2.4+t*0.7);
+        const w3=Math.sin(Math.hypot(nx-0.25*Math.cos(t*0.6),ny-0.2*Math.sin(t*0.5))*3.2-t*1.1);
+        const v=(w1*0.45+w2*0.35+w3*0.45)*0.5+0.5;
+        // Chromatic RGB dispersion split around specular crest
+        const band=(offset)=>{
+          const f=v+offset;
+          const crest=Math.exp(-Math.pow((f-0.62)*7.5,2));
+          const dark=Math.exp(-Math.pow((f-0.28)*4.5,2));
+          const hi=Math.pow(Math.max(0,Math.sin(f*Math.PI*2.1)),4);
+          return (0.42+0.52*f-0.44*dark+0.78*crest+0.26*hi);
+        };
+        const r=clamp(band(-0.045)*255);
+        const g=clamp(band(0.0)*252);
+        const b=clamp(band(0.052)*268);
+        d[p++]=r;d[p++]=g;d[p++]=b;d[p++]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches)chromeRAF=requestAnimationFrame(frame);
+  }
+  frame();
+})();
+var end=function(){cancelAnimationFrame(chromeRAF);stopSpeech();$("#intro").classList.add("out");document.body.classList.remove("lock");setTimeout(()=>$("#intro")&&$("#intro").remove(),750);setTimeout(arm,950)}
 $("#skip").onclick=end;
-function start(){$("#term").style.display="none";$("#snd").style.display="none";$("#bstage").style.display="flex";
- const l=["Oh! Hi! I’m Buddy.","That’s Pranjal. He made me. I’d have gone taller.","And he just launched Dynamic Notch on the Microsoft Store. Go look."];
- (function n(i){if(i>=l.length)return setTimeout(end,500);$("#cap").textContent=l[i];say(l[i],()=>setTimeout(()=>n(i+1),500))})(0)}
+/* Apple Magic Keyboard / iOS tactile filtered-noise keystroke SFX */
+let noiseBuf=null;
+function getNoise(c){
+  if(noiseBuf&&noiseBuf.sampleRate===c.sampleRate)return noiseBuf;
+  const len=Math.floor(c.sampleRate*0.06);
+  noiseBuf=c.createBuffer(1,len,c.sampleRate);
+  const data=noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(len*0.18));
+  return noiseBuf;
+}
+function keyTick(isReturn){
+  if(!sound)return;const c=ac();if(!c)return;
+  const now=c.currentTime,jit=0.9+Math.random()*0.2;
+  // 1) Crisp filtered noise transient (scissor-switch keycap click)
+  const src=c.createBufferSource();src.buffer=getNoise(c);
+  const bp=c.createBiquadFilter();bp.type="bandpass";
+  bp.frequency.setValueAtTime((isReturn?1150:2900)*jit,now);
+  bp.Q.setValueAtTime(isReturn?1.2:1.8,now);
+  const ng=c.createGain();
+  ng.gain.setValueAtTime(0.0001,now);
+  ng.gain.linearRampToValueAtTime(isReturn?0.11:0.065*jit,now+0.0018);
+  ng.gain.exponentialRampToValueAtTime(0.0001,now+(isReturn?0.032:0.015));
+  src.connect(bp).connect(ng).connect(c.destination);
+  src.start(now);src.stop(now+0.055);
+  // 2) Subtle damped woody chassis body thump
+  const o=c.createOscillator(),og=c.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime((isReturn?155:215)*jit,now);
+  o.frequency.exponentialRampToValueAtTime(isReturn?54:78,now+(isReturn?0.042:0.02));
+  og.gain.setValueAtTime(0.0001,now);
+  og.gain.linearRampToValueAtTime(isReturn?0.09:0.038,now+0.002);
+  og.gain.exponentialRampToValueAtTime(0.0001,now+(isReturn?0.048:0.024));
+  o.connect(og).connect(c.destination);
+  o.start(now);o.stop(now+0.055);
+  // 3) Soft keycap release micro-tick on Return
+  if(isReturn){
+    const s2=c.createBufferSource();s2.buffer=getNoise(c);
+    const bp2=c.createBiquadFilter();bp2.type="highpass";bp2.frequency.setValueAtTime(2200,now+0.052);
+    const g2=c.createGain();g2.gain.setValueAtTime(0.0001,now+0.052);g2.gain.linearRampToValueAtTime(0.028,now+0.054);g2.gain.exponentialRampToValueAtTime(0.0001,now+0.068);
+    s2.connect(bp2).connect(g2).connect(c.destination);s2.start(now+0.052);s2.stop(now+0.075);
+  }
+}
+function readyChime(){
+  if(!sound)return;const c=ac();if(!c)return;
+  const now=c.currentTime,lp=c.createBiquadFilter();
+  lp.type="lowpass";lp.frequency.setValueAtTime(1900,now);lp.connect(c.destination);
+  [[523.25,0,0.038],[659.25,0.055,0.034],[783.99,0.11,0.03],[1046.5,0.165,0.022]].forEach(([f,dt,vol])=>{
+    const o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(f,now+dt);
+    g.gain.setValueAtTime(0.0001,now+dt);
+    g.gain.linearRampToValueAtTime(vol,now+dt+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+dt+0.55);
+    o.connect(g).connect(lp);o.start(now+dt);o.stop(now+dt+0.6);
+  });
+}
+/* Typewriter effect for initial command */
+(function typeCmd(){
+  const el=$("#cmdtxt");if(!el)return;
+  const text="npx start @pranjalsingh";
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=text;return}
+  let i=0;
+  function step(){
+    if(!document.getElementById("intro")||started){el.textContent=text;return}
+    if(i<text.length){
+      el.textContent+=text[i++];
+      if(text[i-1]!==" ")keyTick(false);
+      setTimeout(step,48+Math.random()*58);
+    }
+  }
+  setTimeout(step,260);
+})();
+let started=false;
+function start(){
+  if(started)return;started=true;
+  keyTick(true);
+  const el=$("#cmdtxt");if(el)el.textContent="npx start @pranjalsingh";
+  const term=$("#term"),log=$("#bootlog"),cap=$("#cap");
+  term.classList.add("running");chromeSpeed=2.2;
+  const lines=[
+    ['<span class="mu">Need to install the following packages:</span>',180],
+    ['<span class="hi">  pranjals.in@2.0.0</span>',240],
+    ['<span class="mu">Ok to proceed? (y)</span> <span class="hi">y</span>',280],
+    ['<span class="mu">&gt;</span> <span class="hi">Pranjal Singh</span> <span class="mu">· B.Tech CSE (AI), Galgotias</span>',220],
+    ['<span class="mu">&gt; Store:</span> <span class="hi">Dynamic Notch</span> <span class="mu">(Windows 10/11)</span> <span class="ok">✓</span>',220],
+    ['<span class="mu">&gt; AI Agents:</span> <span class="hi">ClauseCut</span> <span class="mu">(ASI:One) · RailMitra · CivicSignal</span>',230],
+    ['<span class="mu">&gt; Web:</span> <span class="hi">ZipStream · Beam Together · Squiggle</span>',220],
+    ['<span class="mu">&gt; Stack:</span> <span class="mu">Python · uAgents · Agentverse · WebRTC · AWS GenAI</span>',220],
+    ['<span class="mu">&gt; Milestones:</span> <span class="mu">Fetch-A-Thon 3.0 R2 · 04 Certifications</span>',230],
+    ['<span class="mu">&gt; buddy-guide</span> <span class="ok">status=available-for-consult</span> <span class="mu">-g</span>',260],
+    ['<span class="ok">✓ Ready — pranjals.in</span>',440]
+  ];
+  let idx=0;
+  function nextLine(){
+    if(!document.getElementById("intro"))return;
+    if(idx>=lines.length){
+      readyChime();
+      // Phase 2: morph terminal into swirling liquid chrome sphere
+      chromeSpeed=3.0;
+      term.classList.remove("running");term.classList.add("orb");
+      setTimeout(()=>{
+        if(!document.getElementById("intro"))return;
+        // Phase 3: Buddy awakens inside the chrome droplet
+        chromeSpeed=1.15;
+        term.classList.add("buddy","talk");
+        cap.classList.add("on");
+        const l=["Oh! Hi! I’m Buddy.","That’s Pranjal. He made me. I’d have gone taller.","Dynamic Notch is on Microsoft Store & ClauseCut is live on ASI:One. Go look."];
+        (function n(i){
+          if(!document.getElementById("intro"))return;
+          if(i>=l.length){term.classList.remove("talk");return setTimeout(end,550)}
+          cap.textContent=l[i];
+          say(l[i],()=>setTimeout(()=>n(i+1),520));
+        })(0);
+      },780);
+      return;
+    }
+    const [html,delay]=lines[idx++];
+    const el=document.createElement("div");el.className="ln";el.innerHTML=html;log.appendChild(el);
+    keyTick(false);
+    setTimeout(nextLine,delay);
+  }
+  setTimeout(nextLine,140);
+}
 function face(){$$(".bud").forEach(b=>{if(!b.firstChild)b.innerHTML="<i></i><i></i><b></b>"})}face();
-addEventListener("pointermove",e=>{const x=(e.clientX/innerWidth-.5)*6,y=(e.clientY/innerHeight-.5)*6;document.querySelectorAll(".bud").forEach(b=>{b.style.setProperty("--ex",x);b.style.setProperty("--ey",y)})},{passive:true});
+addEventListener("pointermove",e=>{const x=(e.clientX/innerWidth-.5)*6,y=(e.clientY/innerHeight-.5)*6;document.querySelectorAll(".bud,#iface").forEach(b=>{b.style.setProperty("--ex",x);b.style.setProperty("--ey",y)})},{passive:true});
 /* Buddy follows scroll and talks about each part */
 let spoken=new Set(),cur=null,hold=0;
 function dockSay(t,key){const d=$("#dock");$("#dt").textContent=t;d.classList.add("on");const db=$("#db");db.classList.add("talk");
@@ -331,16 +583,19 @@ function dockSay(t,key){const d=$("#dock");$("#dt").textContent=t;d.classList.ad
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!document.getElementById("intro")&&e.target.dataset.say&&cur!==e.target){cur=e.target;dockSay(e.target.dataset.say,e.target.id||"hero")}})},{threshold:.45});
 function arm(){$$("[data-say]").forEach(s=>io.observe(s))}
 $("#run").onclick=start;addEventListener("keydown",e=>{if(e.key==="Enter"&&$("#intro")&&$("#term").style.display!=="none")start()});
-$("#menu").onclick=()=>{const o=$("#panel").classList.toggle("on");$("#menu").setAttribute("aria-expanded",o)};
-$$("#panel a").forEach(a=>a.addEventListener("click",()=>{$("#panel").classList.remove("on");$("#menu").setAttribute("aria-expanded",false)}));
+const pill=$("nav.pill"),panel=$("#panel"),menuBtn=$("#menu");
+function closeMenu(){panel.classList.remove("on");menuBtn.setAttribute("aria-expanded",false)}
+menuBtn.onclick=()=>{const o=panel.classList.toggle("on");menuBtn.setAttribute("aria-expanded",o)};
+$$("#panel a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("pointerdown",e=>{if(panel.classList.contains("on")&&!panel.contains(e.target)&&!pill.contains(e.target))closeMenu()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("on"))closeMenu()});
 $("#home").onclick=()=>scrollTo({top:0});
 /* Morph navbar: top horizontal pill -> left vertical rail on scroll */
-const pill=$("nav.pill"),panel=$("#panel");
 function dockNav(){const d=scrollY>120&&innerWidth>=900;pill.classList.toggle("docked",d);panel.classList.toggle("side",d)}
 addEventListener("scroll",()=>requestAnimationFrame(dockNav),{passive:true});addEventListener("resize",dockNav);dockNav();
 /* carousel */
 const car=$("#car"),apps=$$(".app");let ci=0;
-function show(i){ci=Math.max(0,Math.min(apps.length-1,i));apps.forEach((a,k)=>a.classList.toggle("cur2",k===ci));const a=apps[ci];$("#an").textContent=a.dataset.n;$("#ad").textContent=a.dataset.d;if(!document.getElementById("intro")&&a.dataset.talk)dockSay(a.dataset.talk,"app"+ci);const t=$("#tg");t.className="tag"+(a.dataset.live?" live":a.dataset.asi?" asi":"");t.textContent=a.dataset.live?"Live on Microsoft Store":a.dataset.asi?"Live on ASI:One":"Launched & building";const l=$("#al");if(a.dataset.url){l.href=a.dataset.url;l.textContent="Try on ASI:One ↗";l.style.display="inline-block"}else{l.style.display="none"}}
+function show(i){ci=Math.max(0,Math.min(apps.length-1,i));apps.forEach((a,k)=>a.classList.toggle("cur2",k===ci));const a=apps[ci];$("#an").textContent=a.dataset.n;$("#ad").textContent=a.dataset.d;if(!document.getElementById("intro")&&a.dataset.talk)dockSay(a.dataset.talk,"app"+ci);const t=$("#tg");t.className="tag"+(a.dataset.live?" live":a.dataset.asi?" asi":"");t.textContent=a.dataset.live?"Live on Microsoft Store":a.dataset.asi?"Live on ASI:One":"Launched & building";const l=$("#al");if(a.dataset.url){l.href=a.dataset.url;l.innerHTML=(a.dataset.icon?`<img src="${a.dataset.icon}" alt="">`:"")+`<span>${a.dataset.cta||"Open ↗"}</span>`;l.style.display="inline-flex"}else{l.style.display="none"}}
 function go(i){show(i);apps[ci].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
 $("#pv").onclick=()=>go(ci-1);$("#nx").onclick=()=>go(ci+1);
 let tm;car.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=car.getBoundingClientRect(),m=c.left+c.width/2;let b=0,d=1e9;apps.forEach((a,k)=>{const r=a.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<d){d=x;b=k}});show(b)},60)});
@@ -357,7 +612,7 @@ car.addEventListener("scroll",()=>requestAnimationFrame(tilt),{passive:true});ad
 let dn=0,sx=0,sl=0;car.onpointerdown=e=>{if(e.pointerType==="touch")return;dn=1;sx=e.clientX;sl=car.scrollLeft;car.style.scrollSnapType="none";car.setPointerCapture(e.pointerId)};
 car.onpointermove=e=>{if(dn)car.scrollLeft=sl-(e.clientX-sx)};
 car.onpointerup=()=>{if(dn){dn=0;car.style.scrollSnapType="";setTimeout(()=>go(ci),130)}};
-$("#ct").onclick=()=>{if(apps[ci].dataset.live)$("#notchsec").scrollIntoView({behavior:"smooth"});else if(apps[ci].dataset.asi)$("#clausecut").scrollIntoView({behavior:"smooth"});else go(ci)};
+$("#ct").onclick=()=>{if(apps[ci].dataset.live)$("#notchsec").scrollIntoView({behavior:"smooth"});else if(apps[ci].dataset.asi)$("#clausecut").scrollIntoView({behavior:"smooth"});else if(apps[ci].dataset.url)window.open(apps[ci].dataset.url,"_blank","noopener");else go(ci)};
 /* ===== audio ===== */
 let AC;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
 addEventListener("pointerdown",ac,{once:true});
@@ -370,19 +625,45 @@ function musicStop(){clearInterval(mt);mt=null}
 $("#mus").onclick=()=>{musOn=!musOn;$("#mus").setAttribute("aria-pressed",musOn);$("#mus").textContent=musOn?"♪ Music on":"♪ Music off";musOn?musicStart():musicStop()};
 $("#mute").addEventListener("click",()=>{if(!sound)musicStop()});
 /* ===== spinning dial ===== */
-const PR=[["Dynamic Notch","A dynamic island for Windows, live on the Microsoft Store.","#111","assets/dynamic-notch-logo.jpg"],["ClauseCut","3-Agent AI Bill Negotiator, live on ASI:One.","#181f24","assets/clausecut-logo.svg"],["ZipStream","Fast file sharing on the web.","#0e1013","assets/zipstream-logo.png"],["Beam Together","Share and watch together in real time.","radial-gradient(circle,#ffd23a,#e03a14)"],["Squiggle","Draw and doodle together.","#ffe45c"],["RailMitra","Agents that rescue trips when trains fail.","#b8c8e6"],["CivicSignal","Complaints into evidence-backed cases.","#9ed6b2"],["Fetch-A-Thon","Round 2 of Fetch-A-Thon 3.0.","#7a3fc4"]];
-const dial=$("#dial");let h="";for(let i=0;i<120;i++){const mj=i%15===0;h+=`<div class="tk${mj?" mj":""}" style="transform:rotate(${i*3}deg)">${mj?`<span>${PR[i/15][0]}</span>`:""}</div>`}dial.innerHTML=h;
+const PR=[["Dynamic Notch","A dynamic island for Windows, live on the Microsoft Store.","#111","assets/dynamic-notch-logo.jpg"],["ClauseCut","3-Agent AI Bill Negotiator · 105K interactions · 4.2★ · 100% uptime.","#181f24","assets/clausecut-logo.svg"],["ZipStream","Fast file sharing on the web.","#0e1013","assets/zipstream-logo.png"],["Beam Together","Share and watch together in real time.","radial-gradient(circle,#ffd23a,#e03a14)"],["Squiggle","Draw and doodle together.","#ffe45c"],["RailMitra","Agents that rescue trips when trains fail.","#b8c8e6"],["CivicSignal","Complaints into evidence-backed cases.","#9ed6b2"]];
+const dial=$("#dial"),step=360/PR.length;let h="";for(let i=0;i<120;i++)h+=`<div class="tk" style="transform:rotate(${i*3}deg)"></div>`;PR.forEach((p,idx)=>{h+=`<div class="tk mj" style="transform:rotate(${idx*step}deg)"><span>${p[0]}</span></div>`});dial.innerHTML=h;
 const card=(p)=>`<span class="tl" style="background:${p[2]};overflow:hidden">${p[3]?`<img src="${p[3]}" alt="${p[0]} logo" style="width:100%;height:100%;object-fit:cover;display:block${p[0]==="ZipStream"?";transform:scale(1.22)":""}">`:""}</span><b>${p[0]}</b><small>${p[1]}</small>`;
 let ai=-1,sp=0,lt=0,ly=scrollY,gt=0,lastTick=-1,showOn=false;
 const sh=$("#show");
-function spin(){const r=sh.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),th=p*315;
+function spin(){const r=sh.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),th=p*(PR.length-1)*step;
  dial.style.transform=`rotate(${-th}deg)`;const tk=Math.floor(th/3);if(tk!==lastTick&&showOn){lastTick=tk;click()}
- const i=Math.round(p*7);if(i!==ai){ai=i;$("#pa").innerHTML=card(PR[i]);$("#pb").innerHTML=card(PR[(i+1)%8]);
+ const i=Math.round(p*(PR.length-1));if(i!==ai){ai=i;$("#pa").innerHTML=card(PR[i]);$("#pb").innerHTML=card(PR[(i+1)%PR.length]);
   if(showOn&&r.top<0){clearTimeout(sp);sp=setTimeout(()=>{const n=PR[ai][0];$("#sc").innerHTML=n+"! <span class='m'>"+PR[ai][1]+"</span>";const b=$("#sb");b.classList.add("talk");say(n+"!",()=>b.classList.remove("talk"),"#sb");setTimeout(()=>b.classList.remove("talk"),1500)},320)}}
  const now=performance.now(),v=Math.abs(scrollY-ly)/Math.max(1,now-lt);ly=scrollY;lt=now;
  if(showOn&&v>2.4&&now-gt>6000){gt=now;giggle();$("#sc").innerHTML="Hehe! <span class='m'>That tickles. Slow down, I’m getting dizzy.</span>";$("#sb").classList.add("talk");setTimeout(()=>$("#sb").classList.remove("talk"),900)}}
 addEventListener("scroll",()=>requestAnimationFrame(spin),{passive:true});spin();
 new IntersectionObserver(es=>{es.forEach(e=>{showOn=e.isIntersecting&&!document.getElementById("intro");if(showOn){$("#dock").classList.remove("on");musicStart()}else musicStop()})},{threshold:.15}).observe(sh);
+/* ===== dynamic hero stats counters ===== */
+function updateStats(){
+  const stats=$(".stats"),fmt=n=>String(n).padStart(2,"0");
+  const counts={
+    "st-store":$$("#car .app[data-live], #car .app[data-cat~='store']").length,
+    "st-ai":$$("#car .app[data-asi], #car .app[data-cat~='agent']").length,
+    "st-web":$$("#car .app[data-cat~='web']").length,
+    "st-hack":$$("#car .app[data-cat~='hack']").length,
+    "st-cert":$$("[data-cert]").length||Number(stats&&stats.dataset.certs||0)
+  };
+  Object.entries(counts).forEach(([id,target])=>{
+    const el=document.getElementById(id);if(!el)return;
+    const from=parseInt(el.textContent,10)||0;
+    if(from===target||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(target);return}
+    const start=performance.now(),dur=480;
+    function tick(now){
+      const p=Math.min(1,(now-start)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=fmt(Math.round(from+(target-from)*e));
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+window.updateStats=updateStats;
+updateStats();
+new MutationObserver(updateStats).observe($("#car"),{childList:true,subtree:true,attributes:true,attributeFilter:["data-cat","data-live","data-asi"]});
 /* ===== recorder bar ===== */
 const wv=$("#wv");wv.innerHTML="<s></s>".repeat(26);const bars=[...wv.children];let sec=0;
 setInterval(()=>{if($("#rec").classList.contains("off"))return;sec++;$("#rt").textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")},1000);
