@@ -180,16 +180,19 @@ section{padding:90px 0 0}
 /* dial showcase */
 #show{height:430svh;position:relative;padding:0;margin-top:100px}
 .stk{position:sticky;top:0;height:100svh;overflow:hidden}
-#dial{position:absolute;left:50%;top:76px;--D:clamp(1100px,140vw,1800px);width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;background:var(--soft);will-change:transform}
-.tk{position:absolute;inset:0}.tk::before{content:"";position:absolute;left:50%;top:18px;width:1px;height:12px;background:var(--mut);opacity:.6}
-.tk.mj::before{height:28px;width:1.5px;opacity:1;background:var(--fg)}
-.tk span{position:absolute;left:50%;top:54px;transform:translateX(-50%);font-size:15px;white-space:nowrap;color:var(--mut)}
+#dial{position:absolute;left:50%;top:76px;--D:clamp(1100px,140vw,1800px);width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;background:var(--soft);will-change:transform;transition:transform .58s cubic-bezier(.22,1,.36,1)}
+.tk{position:absolute;inset:0}.tk::before{content:"";position:absolute;left:50%;top:18px;width:1px;height:12px;background:var(--mut);opacity:.5}
+.tk.mj::before{height:28px;width:1.5px;opacity:.75;background:var(--fg)}
+.tk span{position:absolute;left:50%;top:54px;transform:translateX(-50%);font-size:15px;white-space:nowrap;color:var(--mut);transition:color .3s ease,font-weight .3s ease,opacity .3s ease;opacity:.55}
+.tk.mj.on span{color:var(--fg);font-weight:600;opacity:1}
+.tk.mj.on::before{height:34px;width:2px;opacity:1;background:var(--fg)}
 .pin{position:absolute;left:50%;top:34px;width:1.5px;height:42px;background:var(--fg);z-index:3}.pin::before{content:"";position:absolute;left:-6px;top:-10px;width:13px;height:13px;border-radius:50%;background:conic-gradient(#fff,#555,#fff,#555,#fff)}
 .say2{position:absolute;top:21svh;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center;width:min(560px,90vw);z-index:2}
 #sc{font-size:clamp(16px,2.4vw,22px);line-height:1.3}
-.cards{position:absolute;top:44svh;left:0;right:0;display:flex;justify-content:center;gap:clamp(24px,8vw,90px);perspective:900px}
-.pc{width:min(210px,40vw);height:min(250px,34svh);border-radius:14px;padding:16px;background:#0e1118;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;position:relative;transition:transform .5s,opacity .4s}
-.pc.l{transform:rotateY(22deg);box-shadow:-14px 0 30px #19a7ff77,10px 0 26px #ff8a5a44,0 0 0 1px #19a7ff55}.pc.r{transform:rotateY(-18deg);box-shadow:14px 0 30px #19a7ff77,-10px 0 26px #ff8a5a44,0 0 0 1px #19a7ff55;opacity:.85}
+.cards{position:absolute;top:44svh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:clamp(18px,5vw,56px);perspective:1000px}
+.pc{width:min(228px,44vw);height:min(266px,36svh);border-radius:20px;padding:18px;background:#0e1118;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;position:relative;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease,box-shadow .45s ease}
+.pc.l{z-index:2;transform:scale(1.06);opacity:1;filter:none;box-shadow:0 24px 56px rgba(0,0,0,.28),0 6px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.14),0 0 0 0.5px rgba(255,255,255,.12)}
+.pc.r{z-index:1;transform:scale(.84) rotateY(-18deg) translateX(6px);opacity:.44;filter:blur(2.5px);box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)}
 .pc .tl{position:absolute;top:16px;left:16px;width:64px;height:64px;border-radius:18px;box-shadow:0 6px 16px #0008}.pc b{font-size:16px}.pc small{color:#a9afbd;font-size:12px;line-height:1.35}
 .mus{position:absolute;right:calc(18px + 0px);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:4;font-size:12px;padding:7px 14px;border-radius:99px;background:var(--fg);color:var(--bg)}.mus[aria-pressed=false]{background:var(--soft);color:var(--mut)}
 /* store listing + recorder */
@@ -628,14 +631,20 @@ $("#mus").onclick=()=>{musOn=!musOn;$("#mus").setAttribute("aria-pressed",musOn)
 $("#mute").addEventListener("click",()=>{if(!sound)musicStop()});
 /* ===== spinning dial ===== */
 const PR=[["Dynamic Notch","A dynamic island for Windows, live on the Microsoft Store.","#111","assets/dynamic-notch-logo.jpg"],["ClauseCut","3-Agent AI Bill Negotiator · 105K interactions · 4.2★ · 100% uptime.","#181f24","assets/clausecut-logo.svg"],["ZipStream","Fast file sharing on the web.","#0e1013","assets/zipstream-logo.png"],["Beam Together","Share and watch together in real time.","radial-gradient(circle,#ffd23a,#e03a14)"],["Squiggle","Draw and doodle together.","#ffe45c"],["RailMitra","Agents that rescue trips when trains fail.","#b8c8e6"],["CivicSignal","Complaints into evidence-backed cases.","#9ed6b2"]];
-const dial=$("#dial"),step=360/PR.length;let h="";for(let i=0;i<120;i++)h+=`<div class="tk" style="transform:rotate(${i*3}deg)"></div>`;PR.forEach((p,idx)=>{h+=`<div class="tk mj" style="transform:rotate(${idx*step}deg)"><span>${p[0]}</span></div>`});dial.innerHTML=h;
+const dial=$("#dial"),step=360/PR.length;let h="";for(let i=0;i<120;i++)h+=`<div class="tk" style="transform:rotate(${i*3}deg)"></div>`;PR.forEach((p,idx)=>{h+=`<div class="tk mj" data-i="${idx}" style="transform:rotate(${idx*step}deg)"><span>${p[0]}</span></div>`});dial.innerHTML=h;
 const card=(p)=>`<span class="tl" style="background:${p[2]};overflow:hidden">${p[3]?`<img src="${p[3]}" alt="${p[0]} logo" style="width:100%;height:100%;object-fit:cover;display:block${p[0]==="ZipStream"?";transform:scale(1.22)":""}">`:""}</span><b>${p[0]}</b><small>${p[1]}</small>`;
 let ai=-1,sp=0,lt=0,ly=scrollY,gt=0,lastTick=-1,showOn=false;
 const sh=$("#show");
-function spin(){const r=sh.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),th=p*(PR.length-1)*step;
- dial.style.transform=`rotate(${-th}deg)`;const tk=Math.floor(th/3);if(tk!==lastTick&&showOn){lastTick=tk;click()}
- const i=Math.round(p*(PR.length-1));if(i!==ai){ai=i;$("#pa").innerHTML=card(PR[i]);$("#pb").innerHTML=card(PR[(i+1)%PR.length]);
-  if(showOn&&r.top<0){clearTimeout(sp);sp=setTimeout(()=>{const n=PR[ai][0];$("#sc").innerHTML=n+"! <span class='m'>"+PR[ai][1]+"</span>";const b=$("#sb");b.classList.add("talk");const vmap={"Dynamic Notch":"liam","ClauseCut":"charlie","ZipStream":"liam","Beam Together":"matilda","Squiggle":"jessica","RailMitra":"daniel","CivicSignal":"daniel"};say(n+"!",()=>b.classList.remove("talk"),"#sb",vmap[n]||"george");setTimeout(()=>b.classList.remove("talk"),1500)},320)}}
+function spin(){const r=sh.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+ const i=Math.round(p*(PR.length-1)),th=i*step;
+ if(i!==ai){
+  ai=i;
+  dial.style.transform=`rotate(${-th}deg)`;
+  $$("#dial .tk.mj").forEach((el,idx)=>el.classList.toggle("on",idx===i));
+  if(showOn&&lastTick!==i){lastTick=i;click()}
+  $("#pa").innerHTML=card(PR[i]);$("#pb").innerHTML=card(PR[(i+1)%PR.length]);
+  if(showOn&&r.top<0){clearTimeout(sp);sp=setTimeout(()=>{const n=PR[ai][0];$("#sc").innerHTML=n+"! <span class='m'>"+PR[ai][1]+"</span>";const b=$("#sb");b.classList.add("talk");const vmap={"Dynamic Notch":"liam","ClauseCut":"charlie","ZipStream":"liam","Beam Together":"matilda","Squiggle":"jessica","RailMitra":"daniel","CivicSignal":"daniel"};say(n+"!",()=>b.classList.remove("talk"),"#sb",vmap[n]||"george");setTimeout(()=>b.classList.remove("talk"),1500)},320)}
+ }
  const now=performance.now(),v=Math.abs(scrollY-ly)/Math.max(1,now-lt);ly=scrollY;lt=now;
  if(showOn&&v>2.4&&now-gt>6000){gt=now;giggle();$("#sc").innerHTML="Hehe! <span class='m'>That tickles. Slow down, I’m getting dizzy.</span>";$("#sb").classList.add("talk");setTimeout(()=>$("#sb").classList.remove("talk"),900)}}
 addEventListener("scroll",()=>requestAnimationFrame(spin),{passive:true});spin();
