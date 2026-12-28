@@ -115,6 +115,11 @@ section{padding:90px 0 0}
 .btn.ms{background:var(--ms);color:#fff;box-shadow:0 8px 24px rgba(0,120,212,.35)}
 .acts{display:flex;gap:18px;align-items:center;margin-top:16px}
 .say{display:flex;gap:10px;align-items:center;font-size:13px;max-width:360px;margin:0 auto 30px}
+/* section marker — chromatic squircle + 01 pill */
+.sec-hd{display:flex;flex-direction:column;align-items:center;gap:22px;margin:0 auto 36px;text-align:center}
+.sec-hd .prism{width:76px;height:76px;display:block;border-radius:20px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.18))}
+.sec-hd .lbl{display:inline-flex;align-items:center;gap:12px;font-size:17px;font-weight:400;letter-spacing:-.01em;color:var(--fg)}
+.sec-hd .num{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 12px;border-radius:999px;background:var(--soft);color:var(--fg);font-size:15px;font-weight:400;font-variant-numeric:tabular-nums}
 /* carousel */
 .car{display:flex;gap:64px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px calc(50% - 76px);scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}.car::-webkit-scrollbar{display:none}.car:active{cursor:grabbing}
 .app{scroll-snap-align:center;flex:none;width:152px;will-change:transform,filter;transition:filter .2s}
@@ -227,6 +232,10 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
 
 <section id="work" data-say="Swipe through. Dynamic Notch is first, and it’s live for real users.">
   <div class="say"><div class="bud" style="--s:44px"></div><div>Swipe through. He built every one of these, which is frankly <span class="m">showing off.</span></div></div>
+  <div class="sec-hd">
+    <img class="prism" src="assets/projects-prism.svg" alt="" width="76" height="76">
+    <div class="lbl"><span class="num">01</span><span>Launched &amp; building</span></div>
+  </div>
   <div class="car" id="car" aria-label="Apps">
     <div class="app" data-n="Dynamic Notch" data-talk="This one is live on the Microsoft Store, with real users on Windows 10 and 11." data-d="A dynamic island for Windows 10 and 11. Media controls, timers, quick drop shelf, system levels." data-live="1"><div class="ic" style="background:#0f172a"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
     <div class="app" data-n="ClauseCut" data-talk="ClauseCut is a 3-agent AI bill negotiator live on ASI:One. Paste a recurring invoice and it finds hidden fees and writes your negotiation email." data-d="3-Agent AI Bill Negotiator built on Fetch.ai uAgents &amp; ASI:One. Audits invoices, benchmarks fees, and writes negotiation emails &amp; phone scripts." data-asi="1" data-url="https://asi1.ai/ai/clausecut-negotiator"><div class="ic" style="background:#181f24"><img src="assets/clausecut-logo.svg" alt="ClauseCut logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
