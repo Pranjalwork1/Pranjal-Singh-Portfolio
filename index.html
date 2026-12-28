@@ -55,24 +55,42 @@ background:radial-gradient(ellipse at 80% 18%,#fff,#ffd680 40%,transparent 70%),
 #skip{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut)}
 #bstage{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:300px}
 #cap{min-height:44px;font-size:13px}
-/* top pill — Apple Liquid Glass style */
-nav.pill{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:0.5px solid rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -0.5px 0 rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.05)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pill{background:rgba(36,36,40,.66);border:0.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -0.5px 0 rgba(0,0,0,.28),0 12px 32px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.28)}}
-:root[data-theme="dark"] nav.pill{background:rgba(36,36,40,.66);border:0.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -0.5px 0 rgba(0,0,0,.28),0 12px 32px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.28)}
-nav.pill .sep{width:1px;height:16px;background:color-mix(in srgb,var(--fg) 12%,transparent);margin:0 2px;flex:none}
-nav.pill button{width:38px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--fg);opacity:.88;transition:background .18s ease,opacity .18s ease,transform .14s cubic-bezier(.3,1.2,.5,1)}
-nav.pill button:hover{opacity:1;background:color-mix(in srgb,var(--fg) 8%,transparent)}
-nav.pill button:active{transform:scale(.92)}
-nav.pill button[aria-expanded=true]{background:color-mix(in srgb,var(--fg) 12%,transparent);opacity:1}
-nav.pill button svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* top pill — Apple Liquid Glass style (morphs to vertical left rail on scroll) */
+nav.pill{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:214px;height:60px;z-index:30;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(28px) saturate(195%);backdrop-filter:blur(28px) saturate(195%);border:0.5px solid rgba(0,0,0,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -0.5px 0 rgba(0,0,0,.04),0 10px 32px rgba(0,0,0,.11),0 2px 8px rgba(0,0,0,.05);transition:top .62s cubic-bezier(.22,1,.36,1),left .62s cubic-bezier(.22,1,.36,1),width .62s cubic-bezier(.22,1,.36,1),height .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pill{background:rgba(36,36,42,.68);border:0.5px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -0.5px 0 rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.48),0 2px 8px rgba(0,0,0,.3)}}
+:root[data-theme="dark"] nav.pill{background:rgba(36,36,42,.68);border:0.5px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -0.5px 0 rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.48),0 2px 8px rgba(0,0,0,.3)}
+nav.pill .sep{position:absolute;width:1px;height:22px;top:19px;background:color-mix(in srgb,var(--fg) 13%,transparent);border-radius:1px;pointer-events:none;transition:left .62s cubic-bezier(.22,1,.36,1),top .62s cubic-bezier(.22,1,.36,1),width .62s cubic-bezier(.22,1,.36,1),height .62s cubic-bezier(.22,1,.36,1)}
+nav.pill .sep.s1{left:72px}
+nav.pill .sep.s2{left:141px}
+nav.pill button{position:absolute;top:8px;width:56px;height:44px;border-radius:999px;display:grid;place-items:center;color:var(--fg);opacity:.9;transition:left .62s cubic-bezier(.22,1,.36,1),top .62s cubic-bezier(.22,1,.36,1),width .62s cubic-bezier(.22,1,.36,1),height .62s cubic-bezier(.22,1,.36,1),background .18s ease,opacity .18s ease,transform .14s cubic-bezier(.3,1.2,.5,1)}
+nav.pill #home{left:10px}
+nav.pill #mute{left:79px}
+nav.pill #menu{left:148px}
+nav.pill button:hover{opacity:1;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+nav.pill button:active{transform:scale(.91)}
+nav.pill button[aria-expanded=true]{background:color-mix(in srgb,var(--fg) 13%,transparent);opacity:1}
+nav.pill button svg{width:21px;height:21px;display:block;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 nav.pill #mute .off{display:none}
 nav.pill #mute.muted .on{display:none}
 nav.pill #mute.muted .off{display:block}
 nav.pill #mute.muted{opacity:.58}
 nav.pill #mute.muted:hover{opacity:.9}
+@media(min-width:900px){
+  nav.pill.docked{top:50%;left:max(20px,calc(50% - 620px));transform:translate(0,-50%);width:68px;height:196px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -0.5px 0 rgba(0,0,0,.32),0 18px 44px rgba(0,0,0,.48),0 4px 12px rgba(0,0,0,.28)}
+  :root:not([data-theme="dark"]) nav.pill.docked{box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -0.5px 0 rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.14),0 4px 10px rgba(0,0,0,.06)}
+  nav.pill.docked button{left:8px;width:52px;height:48px}
+  nav.pill.docked #home{top:10px}
+  nav.pill.docked #mute{top:74px}
+  nav.pill.docked #menu{top:138px}
+  nav.pill.docked .sep{left:20px;width:28px;height:1px}
+  nav.pill.docked .sep.s1{top:65px}
+  nav.pill.docked .sep.s2{top:129px}
+  #panel.side{top:50%;left:calc(max(20px,calc(50% - 620px)) + 84px);transform:translate(-8px,-50%) scale(.97);transform-origin:left center}
+  #panel.side.on{transform:translate(0,-50%) scale(1)}
+}
 #msn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:30;background:var(--ms);color:#fff;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:500;display:flex;gap:6px;align-items:center}
 #msn i{width:6px;height:6px;border-radius:50%;background:#7dff9b;animation:b 1.4s infinite}
-#panel{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-6px) scale(.97);transform-origin:top center;opacity:0;pointer-events:none;z-index:29;width:min(300px,92vw);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:0.5px solid rgba(0,0,0,.09);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.06);padding:14px;transition:opacity .2s ease,transform .24s cubic-bezier(.25,1.15,.45,1)}
+#panel{position:fixed;top:calc(88px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-6px) scale(.97);transform-origin:top center;opacity:0;pointer-events:none;z-index:29;width:min(300px,92vw);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:0.5px solid rgba(0,0,0,.09);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.06);padding:14px;transition:opacity .2s ease,transform .24s cubic-bezier(.25,1.15,.45,1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #panel{background:rgba(30,30,34,.76);border:0.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3)}}
 :root[data-theme="dark"] #panel{background:rgba(30,30,34,.76);border:0.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3)}
 #panel.on{opacity:1;transform:translateX(-50%) translateY(0) scale(1);pointer-events:auto}#panel h4{font-size:11px;letter-spacing:.02em;font-weight:500;color:var(--mut);margin:10px 8px 4px}#panel h4:first-child{margin-top:2px}
@@ -162,7 +180,7 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
   <button id="home" aria-label="Home" title="Home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.75 12 3.75l8.5 7"/><path d="M5.75 9.5v9a1.75 1.75 0 0 0 1.75 1.75h9a1.75 1.75 0 0 0 1.75-1.75v-9"/><path d="M9.75 20.25v-5.25a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5.25"/></svg>
   </button>
-  <span class="sep" aria-hidden="true"></span>
+  <span class="sep s1" aria-hidden="true"></span>
   <button id="mute" aria-label="Toggle Buddy voice" aria-pressed="true" title="Sound">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M11 5.5 6.5 9H4a1.25 1.25 0 0 0-1.25 1.25v3.5A1.25 1.25 0 0 0 4 15h2.5L11 18.5V5.5Z"/>
@@ -170,19 +188,19 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
       <g class="off"><path d="m16 9.5 4.5 5"/><path d="m20.5 9.5-4.5 5"/></g>
     </svg>
   </button>
-  <span class="sep" aria-hidden="true"></span>
+  <span class="sep s2" aria-hidden="true"></span>
   <button id="menu" aria-label="Menu" aria-expanded="false" title="Menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14"/><path d="M5 16h14"/></svg>
   </button>
 </nav>
-<a id="msn" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><i></i><span>Dynamic Notch is live</span> ⊞ Get it</a>
+<a id="msn" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img src="assets/dynamic-notch-logo.jpg" alt="" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none"><i></i><span>Dynamic Notch is live</span> ⊞ Get it</a>
 <div id="panel" role="menu">
   <h4>Go to</h4>
   <a href="#work">Products</a><a href="#notchsec">Microsoft Store</a><a href="#show">Showcase</a><a href="#hack">Hackathons</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   <h4>Buddy’s voice</h4>
   <div id="voices"></div>
   <h4>Links</h4>
-  <a href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener">ClauseCut (ASI:One) ↗</a><a href="https://zipstream.online" target="_blank" rel="noopener">ZipStream ↗</a><a href="https://beam-together.vercel.app/" target="_blank" rel="noopener">Beam Together ↗</a>
+  <a href="https://asi1.ai/ai/clausecut-negotiator" target="_blank" rel="noopener">ClauseCut (ASI:One) ↗</a><a href="https://zipstream.online" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">ZipStream ↗</a><a href="https://beam-together.vercel.app/" target="_blank" rel="noopener">Beam Together ↗</a>
 </div>
 
 <main>
@@ -204,9 +222,9 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
 <section id="work" data-say="Swipe through. Dynamic Notch is first, and it’s live for real users.">
   <div class="say"><div class="bud" style="--s:44px"></div><div>Swipe through. He built every one of these, which is frankly <span class="m">showing off.</span></div></div>
   <div class="car" id="car" aria-label="Apps">
-    <div class="app" data-n="Dynamic Notch" data-talk="This one is live on the Microsoft Store, with real users on Windows 10 and 11." data-d="A dynamic island for Windows 10 and 11. Media controls, timers, quick drop shelf, system levels." data-live="1"><div class="ic" style="background:radial-gradient(circle at 30% 20%,#2a2a2e,#101012)"><span class="chr" style="left:26px;top:38px;width:60px;height:74px;border-radius:30px 30px 18px 18px"></span><span class="chr" style="left:78px;top:50px;width:52px;height:38px;border-radius:9px"></span><span style="position:absolute;left:44px;top:46px;width:26px;height:26px;border-radius:50%;background:#111"></span><span style="position:absolute;left:92px;top:58px;width:30px;height:20px;border-radius:5px;background:#111"></span></div></div>
+    <div class="app" data-n="Dynamic Notch" data-talk="This one is live on the Microsoft Store, with real users on Windows 10 and 11." data-d="A dynamic island for Windows 10 and 11. Media controls, timers, quick drop shelf, system levels." data-live="1"><div class="ic" style="background:#0f172a"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
     <div class="app" data-n="ClauseCut" data-talk="ClauseCut is a 3-agent AI bill negotiator live on ASI:One. Paste a recurring invoice and it finds hidden fees and writes your negotiation email." data-d="3-Agent AI Bill Negotiator built on Fetch.ai uAgents &amp; ASI:One. Audits invoices, benchmarks fees, and writes negotiation emails &amp; phone scripts." data-asi="1" data-url="https://asi1.ai/ai/clausecut-negotiator"><div class="ic" style="background:linear-gradient(155deg,#0d1f19,#153027 55%,#0b141a);color:#7dff9b;flex-direction:column;gap:4px"><span style="font-size:44px;line-height:1">✂</span><span style="font:600 13px ui-monospace,Menlo,monospace;letter-spacing:1.2px;color:#e8fff0">CLAUSECUT</span></div></div>
-    <div class="app" data-n="ZipStream" data-talk="ZipStream, for fast file sharing on the web." data-d="Fast file sharing on the web."><div class="ic" style="background:linear-gradient(160deg,#fff,#e4e4e1);color:#1b1b1b;font:500 20px ui-monospace,Menlo,monospace;letter-spacing:.5px">ZIPSTREAM</div></div>
+    <div class="app" data-n="ZipStream" data-talk="ZipStream, for fast file sharing on the web." data-d="Fast file sharing on the web."><div class="ic" style="background:#0e1013"><img src="assets/zipstream-logo.png" alt="ZipStream logo" style="width:100%;height:100%;object-fit:cover;transform:scale(1.22);display:block"></div></div>
     <div class="app" data-n="Beam Together" data-talk="Beam Together uses WebRTC, so friends can share in real time." data-d="Real-time sharing with WebRTC. Watch and listen together."><div class="ic" style="background:#0b0b0c"><span style="width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 55%,#6fd05a 0 22%,#f4d03a 40%,#ff8a1f 62%,#e03a14 84%);box-shadow:0 0 26px #ff8a1f88"></span></div></div>
     <div class="app" data-n="Squiggle" data-talk="Squiggle. Draw, doodle, play." data-d="Draw, doodle and play together."><div class="ic" style="background:#ffe45c;color:#1b1b1b;font-size:64px">~</div></div>
     <div class="app" data-n="RailMitra" data-talk="RailMitra. Agents rescue your trip when a train fails. Round 2 at Fetch-A-Thon." data-d="Multi-agent travel recovery. Cab and hotel options when trains fail. Fetch-A-Thon 3.0 Round 2."><div class="ic" style="background:linear-gradient(150deg,#e9f0fb,#b8c8e6);color:#1f3a63;font-size:54px">⇄</div></div>
@@ -221,14 +239,14 @@ footer{padding:90px 0 40px}footer .end{display:flex;justify-content:space-betwee
   <h2>My first product is in the Microsoft Store.</h2>
   <p>Dynamic Notch is out and used by real people on Windows 10 and 11. It’s my debut launch, from first sketch to a published listing.</p>
   <div class="stage"><div id="notch" role="button" tabindex="0" aria-label="Demo notch, click to change mode">
-    <div class="p on"><span>⌐ Dynamic Notch</span></div>
+    <div class="p on"><span style="display:flex;align-items:center;gap:7px"><img src="assets/dynamic-notch-logo.jpg" alt="" style="width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none">Dynamic Notch</span></div>
     <div class="p"><div class="t">♪ Midnight City</div><div style="color:#aaa">M83</div><div class="bar"><b></b></div></div>
     <div class="p"><div class="t">⏱ Focus timer</div><div style="font-size:26px;font-weight:600;margin-top:2px">24:59</div></div>
     <div class="p"><div class="t">⬇ Quick drop</div><div style="color:#aaa;margin-top:4px">Drop a file here to park it</div></div>
   </div></div>
   <div class="hint">Try it: click the notch</div>
   <div class="facts"><span>Windows 10 &amp; 11</span><span>Media controls</span><span>Timers</span><span>Quick drop shelf</span><span>System levels</span></div>
-  <div class="lst"><div class="lt"><span class="lic">⌐</span><div><b>Dynamic Notch</b><div class="m2">by WINOTCH · Productivity · Microsoft Store listing</div></div></div><p>A sleek dynamic island notch for Windows 10 and 11 with media playback controls, timers, a quick drop shelf and system levels.</p><div class="facts"><span>Windows 11 / 10</span><span>IARC 3+</span><span>Live and available</span></div></div>
+  <div class="lst"><div class="lt"><span class="lic" style="overflow:hidden;padding:0"><img src="assets/dynamic-notch-logo.jpg" alt="Dynamic Notch logo" style="width:100%;height:100%;object-fit:cover;display:block"></span><div><b>Dynamic Notch</b><div class="m2">by WINOTCH · Productivity · Microsoft Store listing</div></div></div><p>A sleek dynamic island notch for Windows 10 and 11 with media playback controls, timers, a quick drop shelf and system levels.</p><div class="facts"><span>Windows 11 / 10</span><span>IARC 3+</span><span>Live and available</span></div></div>
   <div class="rec" id="rec"><div class="dots"></div><div class="blk"><i class="rd"></i><span id="rt">0:00</span><div class="wv" id="wv"></div><button id="rx" aria-label="Close or reopen the bar">✕</button></div></div>
   <div class="hint" style="text-align:left">Design study in the same style. Tap ✕ to collapse it.</div>
   <div style="margin-top:22px"><a class="btn ms" href="https://apps.microsoft.com/detail/9P5WVQ8WCQWZ?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">Get it on Microsoft Store ↗</a></div>
@@ -299,8 +317,12 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!docu
 function arm(){$$("[data-say]").forEach(s=>io.observe(s))}
 $("#run").onclick=start;addEventListener("keydown",e=>{if(e.key==="Enter"&&$("#intro")&&$("#term").style.display!=="none")start()});
 $("#menu").onclick=()=>{const o=$("#panel").classList.toggle("on");$("#menu").setAttribute("aria-expanded",o)};
-$$("#panel a").forEach(a=>a.addEventListener("click",()=>$("#panel").classList.remove("on")));
+$$("#panel a").forEach(a=>a.addEventListener("click",()=>{$("#panel").classList.remove("on");$("#menu").setAttribute("aria-expanded",false)}));
 $("#home").onclick=()=>scrollTo({top:0});
+/* Morph navbar: top horizontal pill -> left vertical rail on scroll */
+const pill=$("nav.pill"),panel=$("#panel");
+function dockNav(){const d=scrollY>120&&innerWidth>=900;pill.classList.toggle("docked",d);panel.classList.toggle("side",d)}
+addEventListener("scroll",()=>requestAnimationFrame(dockNav),{passive:true});addEventListener("resize",dockNav);dockNav();
 /* carousel */
 const car=$("#car"),apps=$$(".app");let ci=0;
 function show(i){ci=Math.max(0,Math.min(apps.length-1,i));apps.forEach((a,k)=>a.classList.toggle("cur2",k===ci));const a=apps[ci];$("#an").textContent=a.dataset.n;$("#ad").textContent=a.dataset.d;if(!document.getElementById("intro")&&a.dataset.talk)dockSay(a.dataset.talk,"app"+ci);const t=$("#tg");t.className="tag"+(a.dataset.live?" live":a.dataset.asi?" asi":"");t.textContent=a.dataset.live?"Live on Microsoft Store":a.dataset.asi?"Live on ASI:One":"Launched & building";const l=$("#al");if(a.dataset.url){l.href=a.dataset.url;l.textContent="Try on ASI:One ↗";l.style.display="inline-block"}else{l.style.display="none"}}
@@ -333,9 +355,9 @@ function musicStop(){clearInterval(mt);mt=null}
 $("#mus").onclick=()=>{musOn=!musOn;$("#mus").setAttribute("aria-pressed",musOn);$("#mus").textContent=musOn?"♪ Music on":"♪ Music off";musOn?musicStart():musicStop()};
 $("#mute").addEventListener("click",()=>{if(!sound)musicStop()});
 /* ===== spinning dial ===== */
-const PR=[["Dynamic Notch","A dynamic island for Windows, live on the Microsoft Store.","#111"],["ClauseCut","3-Agent AI Bill Negotiator, live on ASI:One.","#0d1f19"],["ZipStream","Fast file sharing on the web.","#ecebe6"],["Beam Together","Share and watch together in real time.","radial-gradient(circle,#ffd23a,#e03a14)"],["Squiggle","Draw and doodle together.","#ffe45c"],["RailMitra","Agents that rescue trips when trains fail.","#b8c8e6"],["CivicSignal","Complaints into evidence-backed cases.","#9ed6b2"],["Fetch-A-Thon","Round 2 of Fetch-A-Thon 3.0.","#7a3fc4"]];
+const PR=[["Dynamic Notch","A dynamic island for Windows, live on the Microsoft Store.","#111","assets/dynamic-notch-logo.jpg"],["ClauseCut","3-Agent AI Bill Negotiator, live on ASI:One.","#0d1f19"],["ZipStream","Fast file sharing on the web.","#0e1013","assets/zipstream-logo.png"],["Beam Together","Share and watch together in real time.","radial-gradient(circle,#ffd23a,#e03a14)"],["Squiggle","Draw and doodle together.","#ffe45c"],["RailMitra","Agents that rescue trips when trains fail.","#b8c8e6"],["CivicSignal","Complaints into evidence-backed cases.","#9ed6b2"],["Fetch-A-Thon","Round 2 of Fetch-A-Thon 3.0.","#7a3fc4"]];
 const dial=$("#dial");let h="";for(let i=0;i<120;i++){const mj=i%15===0;h+=`<div class="tk${mj?" mj":""}" style="transform:rotate(${i*3}deg)">${mj?`<span>${PR[i/15][0]}</span>`:""}</div>`}dial.innerHTML=h;
-const card=(p)=>`<span class="tl" style="background:${p[2]}"></span><b>${p[0]}</b><small>${p[1]}</small>`;
+const card=(p)=>`<span class="tl" style="background:${p[2]};overflow:hidden">${p[3]?`<img src="${p[3]}" alt="${p[0]} logo" style="width:100%;height:100%;object-fit:cover;display:block${p[0]==="ZipStream"?";transform:scale(1.22)":""}">`:""}</span><b>${p[0]}</b><small>${p[1]}</small>`;
 let ai=-1,sp=0,lt=0,ly=scrollY,gt=0,lastTick=-1,showOn=false;
 const sh=$("#show");
 function spin(){const r=sh.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),th=p*315;
