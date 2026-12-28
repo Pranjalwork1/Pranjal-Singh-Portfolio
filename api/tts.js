@@ -2,15 +2,25 @@
 // Secret key is read ONLY server-side via process.env.ELEVENLABS_API_KEY.
 // Never expose this key in frontend HTML/JS or commit .env.local to GitHub.
 
-const DEFAULT_VOICE_ID = process.env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb"; // George (warm British guide)
+const DEFAULT_VOICE_ID = process.env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb"; // George
 const MODEL_ID = process.env.ELEVENLABS_MODEL_ID || "eleven_flash_v2_5";
 
-// Optional preset -> curated ElevenLabs default voice IDs
+// Allowlisted ElevenLabs premade voice cast for portfolio sections
+const VOICE_CAST = {
+  george: process.env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb", // Warm British Storyteller (Buddy & Intro)
+  liam: "TX3LPaxmHKxFdv7VOQHJ",     // Crisp Natural Guide (Dynamic Notch & ZipStream)
+  charlie: "IKne3meq5aSn9XLyUdCD",  // Upbeat Energetic (ClauseCut & Showcase Dial)
+  daniel: "onwK4e9ZLuTAKqWW03F9",   // Deep Authoritative (AI Agents, Hackathons & Skills)
+  matilda: "XrExE9yKIg1WjnnlVkGX",  // Warm Clear Narrator (Philosophy & Beam Together)
+  jessica: "cgSgspJ2msm6clMCkdW9",  // Playful Expressive (Squiggle)
+};
+
+// Manual preset overrides from the navbar menu
 const PRESET_VOICES = {
-  0: process.env.ELEVENLABS_VOICE_ID || "JBFqnCBsd6RMkjVDRZzb", // British deadpan (George)
-  1: "TX3LPaxmHKxFdv7VOQHJ", // Natural guide (Liam)
-  2: "IKne3meq5aSn9XLyUdCD", // High energy (Charlie)
-  3: "onwK4e9ZLuTAKqWW03F9", // Deep radio (Daniel)
+  1: VOICE_CAST.george,
+  2: VOICE_CAST.liam,
+  3: VOICE_CAST.charlie,
+  4: VOICE_CAST.daniel,
 };
 
 module.exports = async (req, res) => {
@@ -39,7 +49,13 @@ module.exports = async (req, res) => {
   }
   const text = rawText.slice(0, 400);
   const preset = Number.isInteger(body?.preset) ? body.preset : 0;
-  const voiceId = PRESET_VOICES[preset] || DEFAULT_VOICE_ID;
+  const voiceKey = typeof body?.voice === "string" ? body.voice.toLowerCase() : "";
+
+  // Preset 0 = Auto cast (use section's cast voice); Presets 1-4 = manual override
+  const voiceId =
+    preset > 0 && PRESET_VOICES[preset]
+      ? PRESET_VOICES[preset]
+      : VOICE_CAST[voiceKey] || DEFAULT_VOICE_ID;
 
   try {
     const response = await fetch(
